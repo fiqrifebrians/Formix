@@ -172,7 +172,7 @@ const cardioWorkouts = [
             "Awalan: Lipat lutut meluncur ke depan, pegang tuas penarik dengan lengan lurus.",
             "Dorongan: Dorong pijakan kaki sekuat tenaga untuk meluncur mundur. Punggung dan lengan tetap lurus.",
             "Akhir Tarikan: Condongkan punggung sedikit ke belakang dan tarik tuas dengan kuat ke arah dada bawah.",
-            "Pemulihan: Luruskan lengan kembali, bungkukkan badan, dan biarkan kursi meluncur perlahan ke posisi awal."
+            "Pemulihan: Luruskan lengan kembali, bungkukkan badan, dan biarkan kursi meluncur perlahan ke posisi awal dengan terkontrol."
         ] 
     },
     { 
@@ -300,7 +300,7 @@ const cardioWorkouts = [
             "Mulai dengan berdiri tegap, kaki rapat, lengan lurus santai di samping.",
             "Melompat ringan sambil membuka kedua kaki lebih lebar dari bahu.",
             "Secara bersamaan, ayunkan tangan ke atas hingga saling bersentuhan di atas kepala.",
-            "Lompat lagi untuk menutup kaki dan menurunkan lengan kembali ke posisi awal."
+            "Lompat lagi untuk menutup kaki dan menurunkan lengan kembali ke posisi awal dengan terkontrol."
         ] 
     },
     { 

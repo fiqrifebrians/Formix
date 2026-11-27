@@ -3,21 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" type="image/png" href="assets/mini-logo.png">
-    <title>Formix - Equipment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Formix | Equipment</title>
 </head>
 <body>
-    <nav class="navbar"><a href="index.html" class="logo">FORMIX</a><div class="nav-right"><div class="lang-dropdown"><div class="lang-dropbtn"><span id="current-flag">🇬🇧</span> <span id="current-lang">EN</span> &#9662;</div><div class="lang-dropdown-content"><a href="javascript:void(0)" onclick="setLanguage('en')">🇬🇧 English</a><a href="javascript:void(0)" onclick="setLanguage('id')">🇮🇩 Indonesia</a></div></div><div id="auth-container"></div></div></nav>
-    <header class="page-header">
-        <a href="javascript:history.back()" class="header-back-btn" data-i18n="btn_back">&larr; Back</a>
-        <h1 data-i18n="page_equip_title">AVAILABLE EQUIPMENT</h1>
-        <p data-i18n="page_equip_desc">What do you have access to?</p>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"></span>FORMIX</a>
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="index.html" class="nav-link" data-i18n="nav_home">Home</a>
+                <a href="muscle.html" class="nav-link" data-i18n="nav_muscle">Muscle</a>
+                <a href="equipment.html" class="nav-link" data-i18n="nav_equip">Equipment</a>
+                <a href="workouts.html?category=cardio" class="nav-link" data-i18n="nav_cardio">Cardio</a>
+                <a href="my-workout.html" class="nav-link" data-i18n="nav_my_workout">My Workouts</a>
+                <a href="workout-log.html" class="nav-link" data-i18n="nav_workout_log">Workout Log</a>
+            </nav>
+            <div class="nav-right">
+                <div class="dropdown" data-dropdown="lang">
+                    <button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+                        <span id="current-flag">🇬🇧</span>
+                        <span id="current-lang">EN</span>
+                        <span aria-hidden="true">&#9662;</span>
+                    </button>
+                    <div class="dropdown-menu" role="menu">
+                        <button type="button" class="dropdown-item" onclick="setLanguage('en'); FormixNavbar.closeAllDropdowns();">🇬🇧 English</button>
+                        <button type="button" class="dropdown-item" onclick="setLanguage('id'); FormixNavbar.closeAllDropdowns();">🇮🇩 Indonesia</button>
+                    </div>
+                </div>
+                <div id="auth-container"></div>
+                <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
     </header>
-    <main><div id="equipment-list" class="grid-container fade-in"></div></main>
-    <footer data-i18n="footer">&copy; 2026 FORMIX. All Rights Reserved.</footer>
-    <script src="js/db/muscles.js"></script><script src="js/db/upper.js"></script><script src="js/db/lower.js"></script><script src="js/db/cardio.js"></script>
-    <script src="js/lang.js"></script><script src="js/auth.js"></script><script src="js/app.js"></script>
-    <script>document.addEventListener("DOMContentLoaded", renderEquipmentList);</script>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+        <div class="mobile-drawer-panel" data-lenis-prevent>
+            <div class="mobile-drawer-head">
+                <span class="brand"><span class="brand-mark"></span>FORMIX</span>
+                <button type="button" class="modal-close" id="mobile-drawer-close" aria-label="Close menu">&times;</button>
+            </div>
+            <nav class="mobile-drawer-links">
+                <a href="index.html" data-i18n="nav_home">Home</a>
+                <a href="muscle.html" data-i18n="nav_muscle">Muscle</a>
+                <a href="equipment.html" data-i18n="nav_equip">Equipment</a>
+                <a href="workouts.html?category=cardio" data-i18n="nav_cardio">Cardio</a>
+                <a href="my-workout.html" data-i18n="nav_my_workout">My Workouts</a>
+                <a href="workout-log.html" data-i18n="nav_workout_log">Workout Log</a>
+                <a href="account.html" data-i18n="nav_account">My Account</a>
+            </nav>
+        </div>
+    </div>
+    <section class="page-header">
+        <div class="page-header-inner">
+            <div>
+                <div class="page-eyebrow" data-i18n="page_equip_eyebrow">Gear Filter</div>
+                <h1 data-i18n="page_equip_title">Available Equipment</h1>
+                <p data-i18n="page_equip_desc">Pick the tools you have access to right now.</p>
+            </div>
+            <a href="javascript:history.back()" class="btn btn-outline-light btn-sm">&larr; <span data-i18n="btn_back">Back</span></a>
+        </div>
+    </section>
+
+    <main class="section-pad">
+        <div class="container">
+            <div id="equipment-list" class="grid-auto"></div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div data-i18n="footer">&copy; 2026 Formix. All Rights Reserved.</div>
+            <div class="footer-links">
+                <a href="muscle.html" data-i18n="nav_muscle">Muscle</a>
+                <a href="equipment.html" data-i18n="nav_equip">Equipment</a>
+                <a href="my-workout.html" data-i18n="nav_my_workout">My Workouts</a>
+                <a href="workout-log.html" data-i18n="nav_workout_log">Workout Log</a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/db/muscles.js"></script>
+    <script src="js/db/upper.js"></script>
+    <script src="js/db/lower.js"></script>
+    <script src="js/db/cardio.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/lang.js"></script>
+    <script src="js/core/auth.js"></script>
+    <script src="js/ui/navbar.js"></script>
+    <script src="js/pages/catalog.js"></script>
 </body>
 </html>

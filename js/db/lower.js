@@ -26,7 +26,7 @@ const lowerWorkouts = [
             "The Push-Off: Push forcefully off the heel of your front foot to return to the start."
         ],
         steps_id: [
-            "Posisi Awal: Berdiri tegak lurus sambil memegang sepasang dumbel di sisi paha.",
+            "Posisi Awal: Berdiri tegak lurus sambil memegang sepasang dumbbell di sisi paha.",
             "Langkah Depan: Ambil satu langkah panjang ke depan dengan kaki kanan. Pijakkan telapak kaki depan dengan kuat.",
             "Turun: Turunkan pinggul secara tegak lurus ke bawah. Kedua lutut harus membentuk sudut 90 derajat.",
             "Dorongan Kembali: Dorong kuat-kuat menggunakan tumit kaki depan untuk kembali ke posisi berdiri."
@@ -168,7 +168,7 @@ const lowerWorkouts = [
             "The Drive: Push through your entire foot to stand back up straight."
         ],
         steps_id: [
-            "Genggaman: Pegang ujung atas dumbel tegak lurus menempel sejajar ke dada.",
+            "Genggaman: Pegang ujung atas dumbbell tegak lurus menempel sejajar ke dada.",
             "Kuda-kuda: Berdiri kaki selebar bahu. Jaga pandangan tetap ke depan.",
             "Squat: Turunkan bokong ke bawah, selipkan siku ke dalam lintasan lutut Anda.",
             "Kembali: Dorong kuat-kuat agar tubuh berdiri kembali tegak."
@@ -184,7 +184,7 @@ const lowerWorkouts = [
             "The Walk: Push off your front heel to step your left foot completely forward into the next lunge."
         ],
         steps_id: [
-            "Postur: Berdiri tegak, tangan memegang dumbel di samping tubuh.",
+            "Postur: Berdiri tegak, tangan memegang dumbbell di samping tubuh.",
             "Langkah Awal: Langkahkan kaki kanan panjang ke depan dan turunkan lutut belakang hampir menyentuh lantai.",
             "Batas Lunge: Paha depan wajib rata paralel dengan aspal lantai.",
             "Jalan Menyambung: Dorong tubuh langsung ke depan sehingga kaki belakang menyalip memotong menjadi lunge berikutnya."
@@ -216,9 +216,9 @@ const lowerWorkouts = [
             "The Extension: Squeeze your glutes and forcefully thrust your hips forward to stand."
         ],
         steps_id: [
-            "Persiapan: Pegang pasang dumbel lurus di depan paha. Punggung rata.",
+            "Persiapan: Pegang pasang dumbbell lurus di depan paha. Punggung rata.",
             "Tekuk Pinggul (Hinge): Tekuk lutut dan tahan posisinya. Turunkan tubuh dengan menyodorkan pinggul jauh ke belakang.",
-            "Regangan Otot: Geser dumbel turun di area tulang kering. Berhentilah saat otot hamstring paha terasa tertarik.",
+            "Regangan Otot: Geser dumbbell turun di area tulang kering. Berhentilah saat otot hamstring paha terasa tertarik.",
             "Berdiri: Dorong panggul depan, remas otot glutes untuk berdiri lurus tegap."
         ] 
     },
@@ -282,7 +282,7 @@ const lowerWorkouts = [
             "Control: Pause at the highest point, then slowly lower your heels back down."
         ],
         steps_id: [
-            "Cengkraman Santai Lurus: Genggam sepasang dumbel menggantung sejajar lurus santai di lengan paha luar.",
+            "Cengkraman Santai Lurus: Genggam sepasang dumbbell menggantung sejajar lurus santai di lengan paha luar.",
             "Balok Tinggi Tambahan: Berdiri pada ujung balok kayu untuk menambah jarak peregangan Achilles ke bawah.",
             "Akselerasi Jinjit Tajam Lurus Vertikal: Kunci sendi punggung. Sodok daya murni menendang bumi dari sendi jinjit ujung.",
             "Deselerasi Bertahap Tahan Rem: Berikan penundaan sejenak lalu surut menjatuhkan perlahan mundur tertahan menahan efek gravitasi."
@@ -303,5 +303,25 @@ const lowerWorkouts = [
             "Menyelam Tenggelam Renggang Soleus Otot: Rem pelan kemerosotan jatuh beban hingga otot tapak dasar betis ketarik putus regang maksimal.",
             "Kontraksi Paksa Melesat Puncak Mentok Dorongan Laju: Tendang membal pantul plat beban tersebut setinggi kapasitas batas ujung atas telapak lentur."
         ] 
+    },
+    {
+        id: 90,
+        name: "Dumbbell Jump Squat",
+        category: "lower",
+        muscle: "legs",
+        equipment: "dumbbell",
+        media_url: "https://fitnessprogramer.com/wp-content/uploads/2022/04/Dumbbell-Jump-Squat.gif",
+        steps: [
+            "Stand with feet shoulder-width apart holding a light dumbbell in each hand at your sides.",
+            "Hinge your hips back and lower into a quarter-to-half squat while keeping your chest upright.",
+            "Drive explosively through your feet to jump straight up.",
+            "Land softly with bent knees and immediately absorb into the next repetition."
+        ],
+        steps_id: [
+            "Berdiri dengan kaki selebar bahu sambil memegang dumbbell ringan di kedua sisi tubuh.",
+            "Dorong pinggul ke belakang dan turunkan tubuh ke posisi squat setengah dengan dada tetap tegak.",
+            "Tolak lantai secara eksplosif untuk melompat lurus ke atas.",
+            "Mendaratlah dengan lembut dan lutut sedikit menekuk, lalu langsung lanjutkan ke repetisi berikutnya."
+        ]
     }
 ];

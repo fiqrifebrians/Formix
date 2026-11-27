@@ -3,21 +3,212 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" type="image/png" href="assets/mini-logo.png">
-    <title>Formix - Workouts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Formix | Exercises</title>
 </head>
 <body>
-    <nav class="navbar"><a href="index.html" class="logo">FORMIX</a><div class="nav-right"><div class="lang-dropdown"><div class="lang-dropbtn"><span id="current-flag">🇬🇧</span> <span id="current-lang">EN</span> &#9662;</div><div class="lang-dropdown-content"><a href="javascript:void(0)" onclick="setLanguage('en')">🇬🇧 English</a><a href="javascript:void(0)" onclick="setLanguage('id')">🇮🇩 Indonesia</a></div></div><div id="auth-container"></div></div></nav>
-    <header class="page-header">
-        <a href="javascript:history.back()" class="header-back-btn" data-i18n="btn_back">&larr; Back</a>
-        <h1 id="workout-title">WORKOUTS</h1>
-        <div id="filter-container"></div>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"></span>FORMIX</a>
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="index.html" class="nav-link" data-i18n="nav_home">Home</a>
+                <a href="muscle.html" class="nav-link" data-i18n="nav_muscle">Muscle</a>
+                <a href="equipment.html" class="nav-link" data-i18n="nav_equip">Equipment</a>
+                <a href="workouts.html?category=cardio" class="nav-link" data-i18n="nav_cardio">Cardio</a>
+                <a href="my-workout.html" class="nav-link" data-i18n="nav_my_workout">My Workouts</a>
+                <a href="workout-log.html" class="nav-link" data-i18n="nav_workout_log">Workout Log</a>
+            </nav>
+            <div class="nav-right">
+                <div class="dropdown" data-dropdown="lang">
+                    <button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+                        <span id="current-flag">🇬🇧</span>
+                        <span id="current-lang">EN</span>
+                        <span aria-hidden="true">&#9662;</span>
+                    </button>
+                    <div class="dropdown-menu" role="menu">
+                        <button type="button" class="dropdown-item" onclick="setLanguage('en'); FormixNavbar.closeAllDropdowns();">🇬🇧 English</button>
+                        <button type="button" class="dropdown-item" onclick="setLanguage('id'); FormixNavbar.closeAllDropdowns();">🇮🇩 Indonesia</button>
+                    </div>
+                </div>
+                <div id="auth-container"></div>
+                <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
     </header>
-    <main><div id="workout-list" class="workout-container fade-in"></div></main>
-    <footer data-i18n="footer">&copy; 2026 FORMIX. All Rights Reserved.</footer>
-    <script src="js/db/muscles.js"></script><script src="js/db/upper.js"></script><script src="js/db/lower.js"></script><script src="js/db/cardio.js"></script>
-    <script src="js/lang.js"></script><script src="js/auth.js"></script><script src="js/app.js"></script>
-    <script>document.addEventListener("DOMContentLoaded", renderWorkouts);</script>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+        <div class="mobile-drawer-panel" data-lenis-prevent>
+            <div class="mobile-drawer-head">
+                <span class="brand"><span class="brand-mark"></span>FORMIX</span>
+                <button type="button" class="modal-close" id="mobile-drawer-close" aria-label="Close menu">&times;</button>
+            </div>
+            <nav class="mobile-drawer-links">
+                <a href="index.html" data-i18n="nav_home">Home</a>
+                <a href="muscle.html" data-i18n="nav_muscle">Muscle</a>
+                <a href="equipment.html" data-i18n="nav_equip">Equipment</a>
+                <a href="workouts.html?category=cardio" data-i18n="nav_cardio">Cardio</a>
+                <a href="my-workout.html" data-i18n="nav_my_workout">My Workouts</a>
+                <a href="workout-log.html" data-i18n="nav_workout_log">Workout Log</a>
+                <a href="account.html" data-i18n="nav_account">My Account</a>
+            </nav>
+        </div>
+    </div>
+    <section class="page-header">
+        <div class="page-header-inner">
+            <div>
+                <div class="page-eyebrow" id="workout-eyebrow">Exercise Library</div>
+                <h1 id="workout-title">Workouts</h1>
+            </div>
+            <a href="javascript:history.back()" class="btn btn-outline-light btn-sm">&larr; <span data-i18n="btn_back">Back</span></a>
+        </div>
+    </section>
+
+    <main class="section-pad">
+        <div class="container">
+            <div class="catalog-toolbar">
+                <div class="toolbar-top">
+                    <div class="search-box">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="workout-search" class="form-input" data-i18n-placeholder="search_placeholder" placeholder="Search exercise name...">
+                    </div>
+                    <span class="badge badge-lime mono"><span id="results-count">0</span>&nbsp;Results</span>
+                </div>
+                <div class="filter-pills" id="filter-pills"></div>
+            </div>
+
+            <div id="workout-list" class="exercise-grid"></div>
+        </div>
+    </main>
+
+    <!-- Exercise Detail Modal -->
+    <div id="exerciseDetailModal" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h2 id="detail-title">Exercise</h2>
+                <button type="button" class="modal-close" onclick="window.FormixCatalog.closeModal('exerciseDetailModal')">&times;</button>
+            </div>
+            <div class="modal-body" data-lenis-prevent>
+                <div class="detail-media-box">
+                    <img id="detail-img" src="" alt="Exercise demonstration">
+                </div>
+                <div class="exercise-tags" id="detail-tags" style="margin-bottom:1.1rem;"></div>
+                <h4 style="font-size:0.9rem; letter-spacing:0.06em;" data-i18n="label_execution">Execution Steps</h4>
+                <ol id="detail-steps" class="steps-list"></ol>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline btn-sm" onclick="window.FormixCatalog.closeModal('exerciseDetailModal')">Close</button>
+                <button type="button" class="btn btn-lime btn-sm" id="detail-quick-add-btn" data-i18n="btn_quick_add">+ Routine</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Add to Routine Modal -->
+    <div id="quickAddModal" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-panel modal-sm">
+            <div class="modal-header">
+                <h2 data-i18n="quick_add_title">Quick Add to Routine</h2>
+                <button type="button" class="modal-close" onclick="window.FormixCatalog.closeModal('quickAddModal')">&times;</button>
+            </div>
+            <form id="quick-add-form">
+                <div class="modal-body">
+                    <div class="qa-exercise-banner">
+                        <strong id="qa-exercise-name">Exercise</strong>
+                        <span class="badge badge-lime">Selected</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="qa-routine-select" data-i18n="quick_add_select">Select Routine</label>
+                        <select id="qa-routine-select" class="form-select"></select>
+                    </div>
+
+                    <div class="form-group" id="qa-new-name-wrap" style="display:none;">
+                        <label class="form-label" for="qa-new-name" data-i18n="quick_add_new_name">New Routine Name</label>
+                        <input type="text" id="qa-new-name" class="form-input" placeholder="e.g. Push Day A">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label class="form-label">Metric Mode</label>
+                        <div class="metric-toggle-grid" role="radiogroup" aria-label="Metric Mode">
+                            <label class="metric-radio-card">
+                                <input type="radio" name="qa-type" value="reps" checked>
+                                <span class="metric-radio-face">
+                                    <span class="metric-radio-title">Repetitions</span>
+                                    <span class="metric-radio-sub">Reps &times; Rounds</span>
+                                </span>
+                            </label>
+                            <label class="metric-radio-card">
+                                <input type="radio" name="qa-type" value="timer">
+                                <span class="metric-radio-face">
+                                    <span class="metric-radio-title">Timer</span>
+                                    <span class="metric-radio-sub">Seconds &times; Laps</span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div id="qa-reps-row" class="metric-inputs-grid">
+                            <div class="metric-field">
+                                <label for="qa-reps">Reps</label>
+                                <input type="number" id="qa-reps" class="form-input" min="1" value="12">
+                            </div>
+                            <span class="metric-multiplier">&times;</span>
+                            <div class="metric-field">
+                                <label for="qa-rounds">Rounds</label>
+                                <input type="number" id="qa-rounds" class="form-input" min="1" value="3">
+                            </div>
+                        </div>
+
+                        <div id="qa-timer-row" class="metric-inputs-grid" style="display:none;">
+                            <div class="metric-field">
+                                <label for="qa-timer">Seconds</label>
+                                <input type="number" id="qa-timer" class="form-input" min="5" value="45">
+                            </div>
+                            <span class="metric-multiplier">&times;</span>
+                            <div class="metric-field">
+                                <label for="qa-laps">Laps</label>
+                                <input type="number" id="qa-laps" class="form-input" min="1" value="3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="window.FormixCatalog.closeModal('quickAddModal')">Cancel</button>
+                    <button type="submit" class="btn btn-lime btn-sm" data-i18n="quick_add_confirm">Add Exercise</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div data-i18n="footer">&copy; 2026 Formix. All Rights Reserved.</div>
+            <div class="footer-links">
+                <a href="muscle.html" data-i18n="nav_muscle">Muscle</a>
+                <a href="equipment.html" data-i18n="nav_equip">Equipment</a>
+                <a href="my-workout.html" data-i18n="nav_my_workout">My Workouts</a>
+                <a href="workout-log.html" data-i18n="nav_workout_log">Workout Log</a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/db/muscles.js"></script>
+    <script src="js/db/upper.js"></script>
+    <script src="js/db/lower.js"></script>
+    <script src="js/db/cardio.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/lang.js"></script>
+    <script src="js/core/auth.js"></script>
+    <script src="js/ui/navbar.js"></script>
+    <script src="js/pages/catalog.js"></script>
 </body>
 </html>

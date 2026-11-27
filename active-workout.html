@@ -3,69 +3,150 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" type="image/png" href="assets/mini-logo.png">
-    <title>Formix - Active Session</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Formix | Active Session</title>
 </head>
-<body>
-    <nav class="navbar">
-        <a href="index.html" class="logo">FORMIX</a>
-        <a href="#" onclick="attemptExit(event)" class="btn-primary btn-danger" style="margin:0; box-shadow:none;">&larr; LEAVE SESSION</a>
-    </nav>
-    
-    <div style="padding: 1.5rem 2rem 0; max-width: 800px; margin: 0 auto;">
-        <div style="display:flex; justify-content:space-between; font-weight:900; color:var(--black); margin-bottom:5px;">
-            <span>PROGRESS</span>
-            <span id="progress-text">0%</span>
+<body class="theme-theater">
+    <header class="theater-nav">
+        <div class="theater-brand-group">
+            <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"></span>FORMIX</a>
+            <span class="badge badge-lime mono" id="theater-routine-name">Session</span>
         </div>
-        <div class="progress-container"><div class="progress-bar" id="progress-fill"></div></div>
-    </div>
+        <div class="theater-tools">
+            <button type="button" class="btn btn-outline-light btn-sm" id="btn-audio-toggle" onclick="window.FormixTheater.toggleAudio()" style="border-color:var(--lime); color:var(--lime);">Sound: On</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="window.FormixTheater.attemptExit(event)">&larr; <span data-i18n="theater_leave">Leave Session</span></button>
+        </div>
+    </header>
 
-    <main style="padding-top: 1rem; display:flex; flex-direction:column; align-items:center;">
-        <div class="active-workout-display fade-in" style="width: 100%; max-width: 800px;">
-            <div id="aw-media-container" style="margin-bottom: 2rem;">
-                <img id="aw-img" src="" style="width:100%; max-height:400px; object-fit:contain; border:2px solid var(--black); border-radius: 0; box-shadow: 4px 4px 0px var(--black);">
+    <main class="theater-shell">
+        <!-- Session Progress Context Bar -->
+        <section class="session-context-card" aria-label="Session progress">
+            <div class="session-context-top">
+                <div class="session-step-meta">
+                    <span class="badge badge-lime mono" id="stage-step">Exercise 1 of 1</span>
+                    <span class="session-progress-label" data-i18n="theater_progress">Session Progress</span>
+                </div>
+                <strong class="session-progress-pct mono" id="progress-text">0%</strong>
             </div>
-            <h2 id="aw-name" class="active-exercise-name">LOADING...</h2>
-            <div id="aw-target" class="active-exercise-target" style="border-radius:0;">--</div>
-            
-            <div id="active-controls" class="active-controls-panel">
-                <!-- Injeksi JS -->
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
             </div>
-            
-            <div style="display:flex; justify-content:center; gap: 1rem; margin-top:2rem;">
-                <button class="btn-primary" id="btn-prev" onclick="navExercise(-1)" disabled style="background:var(--gray-text); border-color:var(--gray-text);">&larr; PREVIOUS</button>
-                <button class="btn-primary" id="btn-next" onclick="navExercise(1)">NEXT EXERCISE &rarr;</button>
-                <button class="btn-primary btn-success" id="btn-finish" style="display:none; width:100%; font-size:1.2rem; padding:1.2rem;" onclick="completeWorkout()">COMPLETE WORKOUT ✓</button>
+            <div class="up-next-strip" id="up-next-strip">
+                <span class="up-next-tag mono" data-i18n="theater_up_next">Up Next</span>
+                <span class="up-next-name" id="up-next-name">--</span>
+                <span class="up-next-meta mono" id="up-next-meta"></span>
             </div>
+        </section>
+
+        <!-- Main Active Exercise Stage -->
+        <section class="theater-stage">
+            <div class="stage-media-col">
+                <div class="stage-media">
+                    <img id="aw-img" src="" alt="Current exercise">
+                </div>
+                <div class="stage-form-cues">
+                    <button type="button" class="form-cues-toggle" id="btn-toggle-inst" onclick="window.FormixTheater.toggleInstructions()" aria-expanded="false">
+                        <span data-i18n="btn_show_inst">Form Cues &amp; Execution Steps</span>
+                        <span class="form-cues-chevron" id="form-cues-chevron" aria-hidden="true">&#9662;</span>
+                    </button>
+                    <div class="theater-inst-box" id="theater-inst-box">
+                        <ol id="theater-steps-list"></ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-info">
+                <div class="stage-header-block">
+                    <div class="stage-tags" id="aw-tags"></div>
+                    <h1 class="stage-title" id="aw-name">Loading...</h1>
+                    <div class="stage-target-pill" id="aw-target">--</div>
+                </div>
+
+                <!-- Dynamic Repetitions or Timer Controls -->
+                <div id="active-controls"></div>
+            </div>
+        </section>
+
+        <!-- Quick Rest Timer Strip -->
+        <section class="rest-bar" aria-label="Quick rest timer">
+            <div class="rest-bar-left">
+                <img src="assets/tabata.png" alt="Rest timer" style="width:22px; height:22px; filter:invert(1);">
+                <span class="mono" style="font-size:0.82rem; font-weight:700;" data-i18n="theater_rest_label">Quick Rest Timer</span>
+            </div>
+            <div class="rest-presets">
+                <button type="button" class="btn btn-outline-light btn-sm" onclick="window.FormixTheater.startRest(30)">30s</button>
+                <button type="button" class="btn btn-outline-light btn-sm" onclick="window.FormixTheater.startRest(60)">60s</button>
+                <button type="button" class="btn btn-outline-light btn-sm" onclick="window.FormixTheater.startRest(90)">90s</button>
+            </div>
+            <div class="rest-active-display" id="rest-active-display" style="display:none;">
+                <span class="rest-pulse-dot" aria-hidden="true"></span>
+                <span id="rest-seconds">0s</span>
+                <button type="button" class="btn btn-outline-light btn-sm" onclick="window.FormixTheater.skipRest()" data-i18n="theater_rest_skip">Skip Rest</button>
+            </div>
+        </section>
+
+        <!-- Navigation Controls -->
+        <div class="theater-nav-footer">
+            <button type="button" class="btn btn-outline-light btn-lg" id="btn-prev" onclick="window.FormixTheater.navExercise(-1)" disabled>&larr; <span data-i18n="theater_prev">Previous</span></button>
+            <button type="button" class="btn btn-lime btn-lg" id="btn-next" onclick="window.FormixTheater.navExercise(1)"><span data-i18n="theater_next">Next Exercise</span> &rarr;</button>
+            <button type="button" class="btn btn-lime btn-lg" id="btn-finish" style="display:none;" onclick="window.FormixTheater.completeWorkout()" data-i18n="theater_complete">Complete Workout</button>
+        </div>
+
+        <div class="kbd-hints">
+            <span><kbd>Space</kbd> Play / Pause Timer</span>
+            <span><kbd>&larr;</kbd> Previous</span>
+            <span><kbd>&rarr;</kbd> Next (when unlocked)</span>
         </div>
     </main>
 
-    <!-- MODAL PERINGATAN KELUAR -->
-    <div id="exitModal" class="modal">
-        <div class="modal-content text-center">
-            <h2 style="color:var(--black);">WAIT!</h2>
-            <p style="font-weight:800; font-size:1.2rem;">You haven't finished your session.</p>
-            <p>Are you sure you want to leave and save this workout as incomplete in your history log?</p>
-            <div class="modal-actions">
-                <button class="btn-primary btn-danger" onclick="confirmExit()">YES, LEAVE</button>
-                <button class="btn-primary" onclick="closeExitModal()">CANCEL</button>
+    <!-- Exit Interruption Modal -->
+    <div id="exitModal" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-panel modal-sm">
+            <div class="modal-header">
+                <h2 data-i18n="exit_modal_title">Leave Active Session?</h2>
+                <button type="button" class="modal-close" onclick="window.FormixTheater.closeExitModal()" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size:0.95rem; color:var(--ink-secondary);" data-i18n="exit_modal_desc">Your current progress will be saved as Incomplete in today's Workout Log so you can resume later.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline btn-sm" onclick="window.FormixTheater.closeExitModal()" data-i18n="exit_cancel">Stay in Session</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="window.FormixTheater.confirmExit()" data-i18n="exit_confirm">Save &amp; Leave</button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL FINISH -->
-    <div id="finishModal" class="modal">
-        <div class="modal-content text-center">
-            <h2 style="font-size:2.5rem; border-bottom:3px solid var(--black);">OUTSTANDING!</h2>
-            <p style="font-size:1.1rem; color:var(--black); font-weight:800; margin-top:1.5rem;">You have successfully conquered all exercises in this routine.</p>
-            <button class="btn-primary btn-success" onclick="window.location.href='workout-log.html'" style="margin-top:2rem; width:100%; font-size:1.1rem;">SAVE & RETURN TO LOG</button>
+    <!-- Finish Modal -->
+    <div id="finishModal" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-panel modal-sm">
+            <div class="modal-header">
+                <h2 data-i18n="finish_modal_title">Session Completed</h2>
+            </div>
+            <div class="modal-body">
+                <p style="font-size:0.95rem; color:var(--ink-secondary);" data-i18n="finish_modal_desc">Every set and interval is logged. Your snapshot has been saved to Workout Log.</p>
+            </div>
+            <div class="modal-footer">
+                <a href="workout-log.html" class="btn btn-lime" style="width:100%;" data-i18n="finish_return">View Workout Log</a>
+            </div>
         </div>
     </div>
 
-    <script src="js/db/muscles.js"></script><script src="js/db/upper.js"></script><script src="js/db/lower.js"></script><script src="js/db/cardio.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/active-workout.js"></script>
+    <script src="js/db/muscles.js"></script>
+    <script src="js/db/upper.js"></script>
+    <script src="js/db/lower.js"></script>
+    <script src="js/db/cardio.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/lang.js"></script>
+    <script src="js/core/auth.js"></script>
+    <script src="js/pages/active-workout.js"></script>
 </body>
 </html>
