@@ -125,7 +125,10 @@ const translations = {
         pwd_hint: "Min 9 chars, 1 uppercase, 1 lowercase, 1 number.",
         acc_eyebrow: "Profile & Data",
         acc_title: "Account Settings",
-        acc_desc: "Manage your profile, password security, and local JSON backups.",
+        acc_desc: "Manage your profile, password security, language, and local JSON backups.",
+        acc_lang_title: "Language",
+        acc_lang_desc: "Choose your preferred display language across all pages and exercise guides.",
+        acc_session_title: "Account Actions",
         acc_edit_prof: "Edit Profile",
         acc_pic: "Profile Picture",
         acc_change_pwd: "Change Password",
@@ -283,7 +286,10 @@ const translations = {
         pwd_hint: "Min 9 karakter, 1 huruf besar, 1 huruf kecil, 1 angka.",
         acc_eyebrow: "Profil & Data",
         acc_title: "Pengaturan Akun",
-        acc_desc: "Kelola profil, keamanan kata sandi, dan cadangan JSON lokal Anda.",
+        acc_desc: "Kelola profil, keamanan kata sandi, bahasa, dan cadangan JSON lokal Anda.",
+        acc_lang_title: "Bahasa",
+        acc_lang_desc: "Pilih bahasa tampilan yang diinginkan untuk semua halaman dan panduan latihan.",
+        acc_session_title: "Tindakan Akun",
         acc_edit_prof: "Edit Profil",
         acc_pic: "Foto Profil",
         acc_change_pwd: "Ganti Kata Sandi",
@@ -335,6 +341,12 @@ window.setLanguage = function (lang) {
     const langEl = document.getElementById("current-lang");
     if (flagEl) flagEl.textContent = lang === "en" ? "🇬🇧" : "🇮🇩";
     if (langEl) langEl.textContent = lang.toUpperCase();
+
+    document.querySelectorAll("[data-lang-option]").forEach(btn => {
+        const isActive = btn.getAttribute("data-lang-option") === lang;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-checked", isActive ? "true" : "false");
+    });
 
     document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");

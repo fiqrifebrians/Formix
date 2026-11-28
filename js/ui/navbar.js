@@ -19,8 +19,6 @@ window.FormixNavbar = (function () {
                         <a href="my-workout.html" class="dropdown-item" data-i18n="nav_my_workout">My Workouts</a>
                         <a href="workout-log.html" class="dropdown-item" data-i18n="nav_workout_log">Workout Log</a>
                         <a href="account.html" class="dropdown-item" data-i18n="nav_account">My Account</a>
-                        <a href="login.html" class="dropdown-item" data-i18n="nav_add_account">Switch Account</a>
-                        <button type="button" class="dropdown-item danger" onclick="logout()" data-i18n="nav_signout">Sign Out</button>
                     </div>
                 </div>
             `;
@@ -71,9 +69,42 @@ window.FormixNavbar = (function () {
 
     function highlightActiveRoute() {
         const path = window.location.pathname.split("/").pop() || "index.html";
+        const currentParams = new URLSearchParams(window.location.search);
+
         document.querySelectorAll(".nav-link, .mobile-drawer-links a").forEach(a => {
-            const href = a.getAttribute("href");
-            if (href === path) {
+            a.classList.remove("active");
+            const rawHref = a.getAttribute("href") || "";
+            const [hrefPath, hrefQuery] = rawHref.split("?");
+
+            if (hrefQuery) {
+                if (hrefPath !== path) return;
+                const targetParams = new URLSearchParams(hrefQuery);
+                let allMatch = true;
+                for (const [k, v] of targetParams.entries()) {
+                    if (currentParams.get(k) !== v) {
+                        allMatch = false;
+                        break;
+                    }
+                }
+                if (allMatch) {
+                    a.classList.add("active");
+                }
+                return;
+            }
+
+            if (path === "workouts.html") {
+                if (currentParams.get("category") === "cardio") return;
+                if (currentParams.get("muscle") && hrefPath === "muscle.html") {
+                    a.classList.add("active");
+                    return;
+                }
+                if (currentParams.get("equipment") && hrefPath === "equipment.html") {
+                    a.classList.add("active");
+                    return;
+                }
+            }
+
+            if (hrefPath === path) {
                 a.classList.add("active");
             }
         });
@@ -111,5 +142,5 @@ window.FormixNavbar = (function () {
         highlightActiveRoute();
     });
 
-    return { renderAuthSlot, closeAllDropdowns, openDrawer, closeDrawer };
+    return { renderAuthSlot, closeAllDropdowns, highlightActiveRoute, openDrawer, closeDrawer };
 })();

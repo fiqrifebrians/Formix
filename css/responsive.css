@@ -760,3 +760,43 @@
         font-size: 1.15rem;
     }
 }
+
+@media (max-width: 768px) {
+    .account-right-stack {
+        gap: 1rem;
+    }
+
+    .account-sub-section {
+        margin-top: 1.35rem;
+        padding-top: 1.15rem;
+    }
+
+    .lang-toggle-grid {
+        gap: 0.55rem;
+    }
+
+    .lang-option-card {
+        padding: 0.8rem 0.85rem;
+    }
+
+    .account-exit-row {
+        gap: 0.55rem;
+    }
+
+    .account-exit-row .btn {
+        padding: 0.72rem 0.65rem;
+        font-size: 0.78rem;
+    }
+}
+
+
+@media (max-width: 430px) {
+    .pwd-form-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .account-exit-row .btn {
+        padding: 0.7rem 0.5rem;
+        font-size: 0.75rem;
+    }
+}

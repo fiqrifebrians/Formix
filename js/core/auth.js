@@ -179,11 +179,24 @@ window.FormixAuth = (function () {
         }
 
         const togglePwdBtn = document.getElementById("toggle-pwd-btn");
+        const cancelPwdBtn = document.getElementById("cancel-pwd-btn");
         const pwdFormWrap = document.getElementById("pwd-form-container");
         if (togglePwdBtn && pwdFormWrap) {
             togglePwdBtn.addEventListener("click", () => {
                 pwdFormWrap.style.display = "block";
                 togglePwdBtn.style.display = "none";
+            });
+        }
+        if (cancelPwdBtn && togglePwdBtn && pwdFormWrap) {
+            cancelPwdBtn.addEventListener("click", () => {
+                const pf = document.getElementById("password-form");
+                if (pf) pf.reset();
+                const hint = document.getElementById("acc-pwd-hint");
+                const err = document.getElementById("acc-pwd-error");
+                if (hint) hint.classList.remove("visible");
+                if (err) err.classList.remove("visible");
+                pwdFormWrap.style.display = "none";
+                togglePwdBtn.style.display = "inline-flex";
             });
         }
 
